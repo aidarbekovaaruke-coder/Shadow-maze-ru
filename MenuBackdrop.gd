@@ -1,8 +1,8 @@
 extends ColorRect
 class_name MenuBackdrop
 
-## Multicolored misty background with labyrinth arches, gradient atmosphere,
-## and blooming botanical silhouettes in lavender, peach, dusty rose, and pastel gold.
+## Vibrant spring forest green background (#2E5A27 to #4B8B3B) with sunlit canopy glow,
+## blocky mossy stone labyrinth silhouettes, and spring vines with white flowers.
 
 func _ready() -> void:
 	queue_redraw()
@@ -17,107 +17,94 @@ func _draw() -> void:
 	if w <= 0.0 or h <= 0.0:
 		return
 
-	# 1. Base Multi-stop Gradient: Deep Twilight Indigo-Violet to Conifer-Teal
-	var top_color: Color = Color(0.063, 0.055, 0.133, 1.0) # Deep twilight violet #100E22
-	var mid_color: Color = Color(0.094, 0.145, 0.133, 1.0) # Mist conifer-teal #182522
-	var btm_color: Color = Color(0.078, 0.067, 0.122, 1.0) # Shadow lavender #14111F
-	var colors: PackedColorArray = PackedColorArray([top_color, top_color, mid_color, mid_color])
-	var points: PackedVector2Array = PackedVector2Array([
-		Vector2(0, 0), Vector2(w, 0), Vector2(w, h * 0.55), Vector2(0, h * 0.55)
-	])
-	draw_polygon(points, colors)
+	# 1. Base Gradient: Deep Forest Canopy (#2E5A27) -> Vibrant Meadow Green (#4B8B3B) -> Rich Moss (#2E5A27)
+	var deep_forest: Color = Color(0.180, 0.353, 0.153, 1.0)   # #2E5A27
+	var bright_spring: Color = Color(0.294, 0.545, 0.231, 1.0) # #4B8B3B
+	var sun_meadow: Color = Color(0.353, 0.620, 0.275, 1.0)    # #5A9E46
 
-	var colors_btm: PackedColorArray = PackedColorArray([mid_color, mid_color, btm_color, btm_color])
-	var points_btm: PackedVector2Array = PackedVector2Array([
-		Vector2(0, h * 0.55), Vector2(w, h * 0.55), Vector2(w, h), Vector2(0, h)
-	])
-	draw_polygon(points_btm, colors_btm)
+	var top_pts := PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w, h * 0.48), Vector2(0, h * 0.48)])
+	var top_cols := PackedColorArray([deep_forest, deep_forest, bright_spring, bright_spring])
+	draw_polygon(top_pts, top_cols)
 
-	# 2. Warm Center-Top Golden & Peach Radiant Glow
-	# Soft circular glow expanding from upper-center behind the logo
-	var glow_center: Vector2 = Vector2(w * 0.5, h * 0.28)
-	var glow_radii: Array[float] = [380.0, 240.0, 130.0]
+	var btm_pts := PackedVector2Array([Vector2(0, h * 0.48), Vector2(w, h * 0.48), Vector2(w, h), Vector2(0, h)])
+	var btm_cols := PackedColorArray([bright_spring, bright_spring, deep_forest, deep_forest])
+	draw_polygon(btm_pts, btm_cols)
+
+	# 2. Sunlit Radial Canopy Highlight in the Center (matching logo's bright center)
+	var glow_center := Vector2(w * 0.5, h * 0.42)
+	var glow_radii: Array[float] = [w * 0.46, w * 0.32, w * 0.19]
 	var glow_colors: Array[Color] = [
-		Color(0.722, 0.631, 0.851, 0.08), # Lavender #B8A1D9
-		Color(0.949, 0.722, 0.635, 0.11), # Peach #F2B8A2
-		Color(0.933, 0.824, 0.557, 0.16)  # Pastel Gold #EED28E
+		Color(sun_meadow.r, sun_meadow.g, sun_meadow.b, 0.28),
+		Color(0.459, 0.725, 0.345, 0.22),
+		Color(0.961, 0.855, 0.431, 0.12)
 	]
 	for i in range(glow_radii.size()):
 		draw_circle(glow_center, glow_radii[i], glow_colors[i], true, -1.0, true)
 
-	# 3. Translucent Labyrinth Silhouette Arches in the Distance
-	var arch_color: Color = Color(0.051, 0.082, 0.094, 0.52)
-	var arch_highlight: Color = Color(0.722, 0.631, 0.851, 0.12) # Soft lavender arch rim
+	# 3. Distant Blocky Pixel-Art Mossy Stone Labyrinth Silhouettes
+	var stone_sil := Color(0.145, 0.286, 0.129, 0.38)
+	var moss_cap := Color(0.416, 0.690, 0.298, 0.26)
+	var arch_xs: Array[float] = [w * 0.15, w * 0.5, w * 0.85]
+	var arch_ws: Array[float] = [w * 0.20, w * 0.30, w * 0.20]
+	var arch_hs: Array[float] = [h * 0.62, h * 0.72, h * 0.62]
 
-	# Draw 3 Majestic Maze Arches (Left, Center, Right)
-	var arch_centers: Array[float] = [w * 0.18, w * 0.5, w * 0.82]
-	var arch_widths: Array[float] = [w * 0.22, w * 0.32, w * 0.22]
-	var arch_heights: Array[float] = [h * 0.78, h * 0.86, h * 0.78]
+	for i in range(arch_xs.size()):
+		var cx: float = arch_xs[i]
+		var half_w: float = arch_ws[i] * 0.5
+		var ah: float = arch_hs[i]
+		var pillar_w: float = maxf(24.0, half_w * 0.26)
+		var top_y: float = h - ah
 
-	for i in range(arch_centers.size()):
-		var cx: float = arch_centers[i]
-		var aw: float = arch_widths[i] * 0.5
-		var ah: float = arch_heights[i]
-		var base_y: float = h
+		# Left and right stepped stone pillars
+		draw_rect(Rect2(cx - half_w, top_y + 24.0, pillar_w, ah - 24.0), stone_sil)
+		draw_rect(Rect2(cx + half_w - pillar_w, top_y + 24.0, pillar_w, ah - 24.0), stone_sil)
+		# Stepped pixel lintel across the top
+		draw_rect(Rect2(cx - half_w + 12.0, top_y + 12.0, half_w * 2.0 - 24.0, 24.0), stone_sil)
+		draw_rect(Rect2(cx - half_w + 28.0, top_y, half_w * 2.0 - 56.0, 14.0), stone_sil)
+		# Leaf-green moss trim along top of stone blocks
+		draw_rect(Rect2(cx - half_w + 28.0, top_y, half_w * 2.0 - 56.0, 6.0), moss_cap)
 
-		# Pillars
-		draw_rect(Rect2(cx - aw, base_y - ah * 0.65, aw * 0.22, ah * 0.65), arch_color)
-		draw_rect(Rect2(cx + aw * 0.78, base_y - ah * 0.65, aw * 0.22, ah * 0.65), arch_color)
+	# 4. Crisp Pixel-Art Vine Blocks & White Spring Flowers in Upper Corners
+	var vine_dark := Color(0.169, 0.282, 0.141, 0.65)
+	var leaf_mid := Color(0.294, 0.545, 0.231, 0.75)
+	var leaf_hi := Color(0.416, 0.690, 0.298, 0.82)
+	var px: float = 8.0
 
-		# Arch curvature (arc)
-		var arch_pts: PackedVector2Array = PackedVector2Array()
-		var rim_pts: PackedVector2Array = PackedVector2Array()
-		var segments: int = 24
-		var arch_r: float = aw * 0.89
-		var arch_center_y: float = base_y - ah * 0.65
-		for s in range(segments + 1):
-			var angle: float = PI + (PI * float(s) / float(segments))
-			var pt: Vector2 = Vector2(cx + cos(angle) * arch_r, arch_center_y + sin(angle) * (ah * 0.35))
-			arch_pts.append(pt)
-			rim_pts.append(pt)
-
-		arch_pts.append(Vector2(cx + arch_r, base_y))
-		arch_pts.append(Vector2(cx - arch_r, base_y))
-		var a_colors: PackedColorArray = PackedColorArray()
-		for _p in range(arch_pts.size()):
-			a_colors.append(arch_color)
-		draw_polygon(arch_pts, a_colors)
-
-		# Delicate luminous rim on arch top
-		for r_i in range(rim_pts.size() - 1):
-			draw_line(rim_pts[r_i], rim_pts[r_i + 1], arch_highlight, 2.5, true)
-
-	# 4. Botanical Vine Branches & Blooming Flowers
-	var vine_color: Color = Color(0.12, 0.08, 0.11, 0.88)
-	var branches: Array[Array] = [
-		[Vector2(w * 0.02, h * 0.0), Vector2(w * 0.14, h * 0.22), Vector2(w * 0.26, h * 0.38), Vector2(w * 0.38, h * 0.44)],
-		[Vector2(w * 0.98, h * 0.0), Vector2(w * 0.86, h * 0.24), Vector2(w * 0.74, h * 0.42), Vector2(w * 0.66, h * 0.52)],
-		[Vector2(w * 0.0, h * 0.75), Vector2(w * 0.12, h * 0.82), Vector2(w * 0.28, h * 0.92)]
+	var leaf_blocks: Array[Vector2] = [
+		Vector2(0, 0), Vector2(1, 0), Vector2(2, 0), Vector2(3, 0), Vector2(0, 1), Vector2(1, 1), Vector2(0, 2),
+		Vector2(2, 1), Vector2(4, 0), Vector2(1, 2)
 	]
+	for cell in leaf_blocks:
+		var lx: float = cell.x * px * 2.0
+		var ly: float = cell.y * px * 2.0
+		var col: Color = leaf_hi if int(cell.x + cell.y) % 2 == 0 else leaf_mid
+		draw_rect(Rect2(lx, ly, px * 2.0, px * 2.0), col)
+		draw_rect(Rect2(w - lx - px * 2.0, ly, px * 2.0, px * 2.0), col)
 
-	for branch in branches:
-		var b_pts: Array = branch
-		for idx in range(b_pts.size() - 1):
-			draw_line(b_pts[idx], b_pts[idx + 1], vine_color, 4.0, true)
+	# Hanging pixel vines
+	var vine_cols: Array[float] = [px * 2.0, px * 6.0, w - px * 3.0, w - px * 7.0]
+	var vine_lens: Array[int] = [5, 3, 4, 6]
+	for vi in range(vine_cols.size()):
+		for seg in range(vine_lens[vi]):
+			var vy: float = px * 4.0 + float(seg) * px * 2.0
+			draw_rect(Rect2(vine_cols[vi], vy, px, px * 1.5), vine_dark if seg % 2 == 0 else leaf_hi)
 
-	# Flower clusters in palette colors: Lavender (#B8A1D9), Peach (#F2B8A2), Dusty Rose (#D98A9C), Gold (#EED28E)
-	var flower_defs: Array[Dictionary] = [
-		{"pos": Vector2(w * 0.14, h * 0.22), "color": Color(0.722, 0.631, 0.851, 0.95), "size": 6.5}, # Lavender
-		{"pos": Vector2(w * 0.26, h * 0.38), "color": Color(0.851, 0.541, 0.612, 0.95), "size": 6.0}, # Dusty Rose
-		{"pos": Vector2(w * 0.38, h * 0.44), "color": Color(0.949, 0.722, 0.635, 0.95), "size": 5.5}, # Peach
-		{"pos": Vector2(w * 0.86, h * 0.24), "color": Color(0.933, 0.824, 0.557, 0.95), "size": 6.5}, # Gold
-		{"pos": Vector2(w * 0.74, h * 0.42), "color": Color(0.722, 0.631, 0.851, 0.95), "size": 6.0}, # Lavender
-		{"pos": Vector2(w * 0.66, h * 0.52), "color": Color(0.949, 0.722, 0.635, 0.95), "size": 5.5}, # Peach
-		{"pos": Vector2(w * 0.12, h * 0.82), "color": Color(0.851, 0.541, 0.612, 0.95), "size": 6.0}  # Dusty Rose
+	# Pixel White Spring Blossoms with Golden Centers (matching shield logo)
+	var flower_centers: Array[Vector2] = [
+		Vector2(px * 4.5, px * 3.0),
+		Vector2(px * 1.5, px * 7.5),
+		Vector2(w - px * 4.5, px * 3.0),
+		Vector2(w - px * 1.5, px * 8.5),
+		Vector2(w * 0.14, h * 0.86),
+		Vector2(w * 0.86, h * 0.84)
 	]
+	var petal_col := Color(0.97, 0.98, 0.92, 0.92)
+	var center_col := Color(0.961, 0.690, 0.255, 0.98) # #F5B041
+	var f_px: float = 5.0
+	for fc in flower_centers:
+		draw_rect(Rect2(fc.x - f_px, fc.y - f_px * 2.0, f_px * 2.0, f_px), petal_col)
+		draw_rect(Rect2(fc.x - f_px, fc.y + f_px, f_px * 2.0, f_px), petal_col)
+		draw_rect(Rect2(fc.x - f_px * 2.0, fc.y - f_px, f_px, f_px * 2.0), petal_col)
+		draw_rect(Rect2(fc.x + f_px, fc.y - f_px, f_px, f_px * 2.0), petal_col)
+		draw_rect(Rect2(fc.x - f_px * 0.5, fc.y - f_px * 0.5, f_px, f_px), center_col)
 
-	var gold_center: Color = Color(0.933, 0.824, 0.557, 1.0)
-	for fl in flower_defs:
-		var center_pt: Vector2 = fl["pos"]
-		var fl_color: Color = fl["color"]
-		var fl_size: float = fl["size"]
-		for p_idx in range(5):
-			var a: float = TAU * float(p_idx) / 5.0
-			var p_pos: Vector2 = center_pt + Vector2(cos(a), sin(a)) * (fl_size * 1.5)
-			draw_circle(p_pos, fl_size, fl_color, true, -1.0, true)
-		draw_circle(center_pt, fl_size * 0.6, gold_center, true, -1.0, true)

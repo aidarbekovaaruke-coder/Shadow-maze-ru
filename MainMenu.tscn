@@ -6,139 +6,132 @@
 [ext_resource type="FontFile" uid="uid://cn0o8xioy2joj" path="res://assets/fonts/pixel_font.ttf" id="3_pixel_font"]
 [ext_resource type="Script" path="res://SwordPreview.gd" id="4_sword_preview"]
 [ext_resource type="PackedScene" path="res://items/DiamondSword.tscn" id="5_diamond_sword"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu_labyrinth_bg.png" id="6_menu_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/spring_shield_emblem.png" id="6_shield_emblem"]
 [ext_resource type="Texture2D" path="res://assets/ui/radial_glow.png" id="7_radial_glow"]
-[ext_resource type="Texture2D" path="res://assets/textures/glow_mote.png" id="8_glow_mote"]
+[ext_resource type="Texture2D" path="res://assets/ui/firefly_pixel.png" id="8_firefly_tex"]
+[ext_resource type="Texture2D" path="res://assets/ui/spring_leaf.png" id="9_leaf_tex"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_play_normal.png" id="10_play_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_play_hover.png" id="11_play_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_play_pressed.png" id="12_play_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_exit_normal.png" id="13_exit_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_exit_hover.png" id="14_exit_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_exit_pressed.png" id="15_exit_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_mossy.png" id="16_panel_mossy"]
 
 [sub_resource type="Curve" id="Curve_menu_sparkles"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_fireflies"]
-offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
-colors = PackedColorArray(0.933, 0.824, 0.557, 0.85, 0.722, 0.631, 0.851, 0.9, 0.949, 0.722, 0.635, 0.9, 0.851, 0.541, 0.612, 0.9, 0.56, 0.75, 0.65, 0.8)
+offsets = PackedFloat32Array(0, 0.3, 0.65, 1)
+colors = PackedColorArray(1, 0.96, 0.68, 0.95, 0.961, 0.690, 0.255, 1, 0.99, 0.85, 0.40, 0.95, 0.65, 0.90, 0.35, 0.8)
 
-[sub_resource type="StyleBoxFlat" id="Style_PlayNormal"]
+[sub_resource type="Gradient" id="Gradient_leaves"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.55, 0.85, 0.38, 0.9, 0.416, 0.690, 0.298, 0.92, 0.72, 0.92, 0.46, 0.8)
+
+[sub_resource type="StyleBoxTexture" id="Style_PlayNormal"]
 content_margin_left = 16.0
-content_margin_top = 10.0
+content_margin_top = 12.0
 content_margin_right = 16.0
-content_margin_bottom = 10.0
-bg_color = Color(0.498, 0.690, 0.612, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.659, 0.776, 0.722, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0.35, 0.55, 0.46, 0.35)
-shadow_size = 4
+content_margin_bottom = 14.0
+texture = ExtResource("10_play_normal")
+texture_margin_left = 9.0
+texture_margin_top = 12.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[sub_resource type="StyleBoxFlat" id="Style_PlayHover"]
+[sub_resource type="StyleBoxTexture" id="Style_PlayHover"]
 content_margin_left = 16.0
-content_margin_top = 10.0
+content_margin_top = 12.0
 content_margin_right = 16.0
-content_margin_bottom = 10.0
-bg_color = Color(0.573, 0.773, 0.698, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.77, 0.88, 0.83, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0.498, 0.690, 0.612, 0.5)
-shadow_size = 7
+content_margin_bottom = 14.0
+texture = ExtResource("11_play_hover")
+texture_margin_left = 9.0
+texture_margin_top = 12.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[sub_resource type="StyleBoxFlat" id="Style_PlayPressed"]
+[sub_resource type="StyleBoxTexture" id="Style_PlayPressed"]
 content_margin_left = 16.0
-content_margin_top = 10.0
+content_margin_top = 15.0
 content_margin_right = 16.0
-content_margin_bottom = 10.0
-bg_color = Color(0.41, 0.62, 0.53, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+content_margin_bottom = 11.0
+texture = ExtResource("12_play_pressed")
+texture_margin_left = 9.0
+texture_margin_top = 15.0
+texture_margin_right = 9.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[sub_resource type="StyleBoxFlat" id="Style_ExitNormal"]
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-bg_color = Color(0.541, 0.310, 0.369, 0.85)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.957, 0.929, 0.894, 0.5)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="Style_ExitHover"]
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-bg_color = Color(0.64, 0.39, 0.46, 0.96)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.957, 0.929, 0.894, 0.9)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-shadow_color = Color(0.54, 0.31, 0.37, 0.4)
-shadow_size = 4
-
-[sub_resource type="StyleBoxFlat" id="Style_ExitPressed"]
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-bg_color = Color(0.43, 0.22, 0.27, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="Style_StatsBox"]
+[sub_resource type="StyleBoxTexture" id="Style_ExitNormal"]
 content_margin_left = 14.0
 content_margin_top = 10.0
 content_margin_right = 14.0
-content_margin_bottom = 10.0
-bg_color = Color(0.09, 0.14, 0.17, 0.82)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.56, 0.66, 0.61, 0.6)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0.04, 0.08, 0.10, 0.35)
-shadow_size = 6
+content_margin_bottom = 12.0
+texture = ExtResource("13_exit_normal")
+texture_margin_left = 9.0
+texture_margin_top = 12.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="Style_ExitHover"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+texture = ExtResource("14_exit_hover")
+texture_margin_left = 9.0
+texture_margin_top = 12.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="Style_ExitPressed"]
+content_margin_left = 14.0
+content_margin_top = 13.0
+content_margin_right = 14.0
+content_margin_bottom = 9.0
+texture = ExtResource("15_exit_pressed")
+texture_margin_left = 9.0
+texture_margin_top = 15.0
+texture_margin_right = 9.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="Style_StatsBox"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+texture = ExtResource("16_panel_mossy")
+texture_margin_left = 21.0
+texture_margin_top = 12.0
+texture_margin_right = 21.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [sub_resource type="Environment" id="SwordPreviewEnv"]
 background_mode = 1
 background_color = Color(0, 0, 0, 0)
 ambient_light_source = 2
-ambient_light_color = Color(0.25, 0.45, 0.65, 1)
-ambient_light_energy = 1.0
+ambient_light_color = Color(0.35, 0.58, 0.36, 1)
+ambient_light_energy = 1.15
 
 [sub_resource type="StandardMaterial3D" id="Mat_Pedestal"]
-albedo_color = Color(0.07, 0.1, 0.16, 1)
-metallic = 0.8
-roughness = 0.35
+albedo_color = Color(0.18, 0.25, 0.17, 1)
+metallic = 0.25
+roughness = 0.72
 
 [sub_resource type="CylinderMesh" id="Mesh_Pedestal"]
 material = SubResource("Mat_Pedestal")
@@ -147,10 +140,10 @@ bottom_radius = 0.75
 height = 0.15
 
 [sub_resource type="StandardMaterial3D" id="Mat_GlowRing"]
-albedo_color = Color(0.96, 0.84, 0.68, 1)
+albedo_color = Color(0.961, 0.690, 0.255, 1)
 emission_enabled = true
-emission = Color(0.96, 0.84, 0.68, 1)
-emission_energy_multiplier = 3.6
+emission = Color(0.961, 0.690, 0.255, 1)
+emission_energy_multiplier = 3.2
 
 [sub_resource type="TorusMesh" id="Mesh_GlowRing"]
 material = SubResource("Mat_GlowRing")
@@ -161,10 +154,11 @@ outer_radius = 0.62
 background_mode = 1
 background_color = Color(0, 0, 0, 0)
 ambient_light_source = 2
-ambient_light_color = Color(0.4, 0.45, 0.55, 1)
-ambient_light_energy = 1.0
+ambient_light_color = Color(0.45, 0.55, 0.45, 1)
+ambient_light_energy = 1.1
 
 [node name="MainMenu" type="Control"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -181,33 +175,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.063, 0.055, 0.133, 1)
+color = Color(0.180, 0.353, 0.153, 1)
 script = ExtResource("3_backdrop")
 
-[node name="LabyrinthSilhouette" type="TextureRect" parent="."]
-modulate = Color(1, 1, 1, 0.38)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("6_menu_bg")
-expand_mode = 1
-stretch_mode = 6
-
 [node name="RadialGlow" type="TextureRect" parent="."]
+modulate = Color(0.80, 0.96, 0.56, 0.42)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -380.0
-offset_top = -320.0
-offset_right = 380.0
-offset_bottom = 320.0
+offset_left = -420.0
+offset_top = -340.0
+offset_right = 420.0
+offset_bottom = 340.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -215,42 +197,81 @@ texture = ExtResource("7_radial_glow")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="AmbientMotes" type="CPUParticles2D" parent="."]
-position = Vector2(640, 740)
-amount = 65
-lifetime = 7.5
-preprocess = 4.0
+[node name="LeafParticles" type="CPUParticles2D" parent="."]
+position = Vector2(640, -20)
+amount = 26
+texture = ExtResource("9_leaf_tex")
+lifetime = 11.0
+preprocess = 5.0
 emission_shape = 3
-emission_rect_extents = Vector2(640, 20)
+emission_rect_extents = Vector2(660, 20)
+direction = Vector2(0.25, 1)
+spread = 35.0
+gravity = Vector2(-6, 12)
+initial_velocity_min = 24.0
+initial_velocity_max = 52.0
+angular_velocity_min = -40.0
+angular_velocity_max = 40.0
+tangential_accel_min = -6.0
+tangential_accel_max = 6.0
+angle_min = -45.0
+angle_max = 45.0
+scale_amount_min = 0.65
+scale_amount_max = 1.15
+color_ramp = SubResource("Gradient_leaves")
+
+[node name="FireflyParticles" type="CPUParticles2D" parent="."]
+position = Vector2(640, 380)
+amount = 46
+texture = ExtResource("8_firefly_tex")
+lifetime = 5.5
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(620, 330)
 direction = Vector2(0, -1)
-spread = 22.0
-gravity = Vector2(0, -12)
-initial_velocity_min = 16.0
-initial_velocity_max = 48.0
-scale_amount_min = 2.5
-scale_amount_max = 5.0
+spread = 180.0
+gravity = Vector2(0, -5)
+initial_velocity_min = 6.0
+initial_velocity_max = 20.0
+scale_amount_min = 0.75
+scale_amount_max = 1.55
 scale_amount_curve = SubResource("Curve_menu_sparkles")
 color_ramp = SubResource("Gradient_fireflies")
+
+[node name="ShieldEmblem" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = 12.0
+offset_right = 64.0
+offset_bottom = 140.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_shield_emblem")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="LogoHeader" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -340.0
-offset_top = 22.0
-offset_right = 340.0
-offset_bottom = 100.0
+offset_left = -360.0
+offset_top = 142.0
+offset_right = 360.0
+offset_bottom = 190.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.961, 0.933, 0.824, 1)
-theme_override_colors/font_shadow_color = Color(0.04, 0.08, 0.08, 0.95)
-theme_override_colors/font_outline_color = Color(0.12, 0.20, 0.18, 0.95)
-theme_override_constants/shadow_offset_x = 2
+theme_override_colors/font_color = Color(0.97, 0.96, 0.86, 1)
+theme_override_colors/font_shadow_color = Color(0.08, 0.14, 0.06, 0.95)
+theme_override_colors/font_outline_color = Color(0.169, 0.200, 0.157, 1)
+theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 4
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("3_pixel_font")
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 34
 text = "SHADOW MAZE"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -260,46 +281,57 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -220.0
-offset_top = 102.0
-offset_right = 220.0
-offset_bottom = 130.0
+offset_left = -260.0
+offset_top = 192.0
+offset_right = 260.0
+offset_bottom = 218.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(0.72, 0.82, 0.78, 0.95)
-theme_override_colors/font_shadow_color = Color(0.04, 0.08, 0.1, 0.85)
-theme_override_constants/shadow_offset_x = 1
+theme_override_colors/font_color = Color(0.961, 0.690, 0.255, 1)
+theme_override_colors/font_shadow_color = Color(0.07, 0.12, 0.06, 0.95)
+theme_override_colors/font_outline_color = Color(0.169, 0.200, 0.157, 1)
+theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 18
-text = "— MIST EDITION —"
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 13
+text = "— SPRING EDITION —"
 horizontal_alignment = 1
 
 [node name="StatsBox" type="PanelContainer" parent="."]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 22.0
-offset_right = 320.0
-offset_bottom = 155.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 160.0
 theme_override_styles/panel = SubResource("Style_StatsBox")
 
 [node name="StatsText" type="Label" parent="StatsBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Character: GIRL
-Levels: 1 / 5
-Bosses: 0 / 5
-Coins: 100"
+theme_override_colors/font_color = Color(0.941, 0.980, 0.886, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.10, 0.05, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/line_spacing = 5
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 11
+text = "Active Character: LILY
+Levels Unlocked: 1 / 5
+Bosses Defeated: 0 / 5
+Coins: 100
+League: Wandering Wisp (0)"
 
 [node name="ControlsButton" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -178.0
-offset_top = 24.0
-offset_right = -24.0
+offset_left = -196.0
+offset_top = 22.0
+offset_right = -22.0
 offset_bottom = 68.0
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 16
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 13
 text = "CONTROLS"
 
 [node name="CenterRow" type="HBoxContainer" parent="."]
@@ -309,60 +341,66 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -380.0
-offset_top = -80.0
-offset_right = 380.0
-offset_bottom = 190.0
+offset_left = -390.0
+offset_top = -105.0
+offset_right = 390.0
+offset_bottom = 225.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 42
 alignment = 1
 
 [node name="MenuLayout" type="VBoxContainer" parent="CenterRow"]
-custom_minimum_size = Vector2(250, 0)
+custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 16
 alignment = 1
 
 [node name="PlayButton" type="Button" parent="CenterRow/MenuLayout"]
-custom_minimum_size = Vector2(250, 64)
+custom_minimum_size = Vector2(270, 66)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
-theme_override_colors/font_color = Color(0.08, 0.16, 0.12, 1)
-theme_override_colors/font_hover_color = Color(0.04, 0.10, 0.07, 1)
-theme_override_colors/font_pressed_color = Color(0.04, 0.10, 0.07, 1)
+theme_override_colors/font_color = Color(0.980, 0.992, 0.933, 1)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.80, 1)
+theme_override_colors/font_pressed_color = Color(0.90, 0.95, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.22, 0.12, 1)
+theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("3_pixel_font")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("Style_PlayNormal")
 theme_override_styles/hover = SubResource("Style_PlayHover")
 theme_override_styles/pressed = SubResource("Style_PlayPressed")
 text = "PLAY"
 
 [node name="CharactersButton" type="Button" parent="CenterRow/MenuLayout"]
-custom_minimum_size = Vector2(250, 48)
+custom_minimum_size = Vector2(270, 52)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 theme_override_fonts/font = ExtResource("3_pixel_font")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 text = "CHARACTERS"
 
 [node name="GoalHint" type="Label" parent="CenterRow/MenuLayout"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.55, 0.85, 1, 0.85)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.96, 0.96, 0.74, 0.96)
+theme_override_colors/font_shadow_color = Color(0.08, 0.15, 0.06, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 11
 text = "Defeat the Boss to claim the Sword!"
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="SwordShowcase" type="VBoxContainer" parent="CenterRow"]
-custom_minimum_size = Vector2(270, 290)
+custom_minimum_size = Vector2(280, 296)
 layout_mode = 2
 size_flags_vertical = 4
 alignment = 1
 
 [node name="SwordDisplay" type="SubViewportContainer" parent="CenterRow/SwordShowcase"]
-custom_minimum_size = Vector2(260, 230)
+custom_minimum_size = Vector2(270, 224)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 stretch = true
@@ -381,7 +419,7 @@ flat = true
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(260, 230)
+size = Vector2i(270, 224)
 render_target_update_mode = 4
 
 [node name="SwordCamera" type="Camera3D" parent="CenterRow/SwordShowcase/SwordDisplay/SwordViewport"]
@@ -394,8 +432,8 @@ environment = SubResource("SwordPreviewEnv")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="CenterRow/SwordShowcase/SwordDisplay/SwordViewport"]
 transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 1.5, 3, 2)
-light_color = Color(0.85, 0.95, 1, 1)
-light_energy = 1.3
+light_color = Color(1, 0.98, 0.88, 1)
+light_energy = 1.35
 
 [node name="Pedestal" type="MeshInstance3D" parent="CenterRow/SwordShowcase/SwordDisplay/SwordViewport"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
@@ -407,8 +445,8 @@ mesh = SubResource("Mesh_GlowRing")
 
 [node name="PedestalLight" type="OmniLight3D" parent="CenterRow/SwordShowcase/SwordDisplay/SwordViewport"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-light_color = Color(0.98, 0.82, 0.65, 1)
-light_energy = 5.2
+light_color = Color(0.961, 0.75, 0.35, 1)
+light_energy = 5.0
 omni_range = 3.8
 
 [node name="SwordRoot" type="Node3D" parent="CenterRow/SwordShowcase/SwordDisplay/SwordViewport"]
@@ -422,25 +460,28 @@ auto_bob = false
 
 [node name="SwordTitleLabel" type="Label" parent="CenterRow/SwordShowcase"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.42, 0.9, 1, 1)
+theme_override_colors/font_color = Color(0.58, 0.96, 0.82, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
 theme_override_font_sizes/font_size = 11
 text = "[ DIAMOND SWORD ]"
 horizontal_alignment = 1
 
 [node name="SwordRankLabel" type="Label" parent="CenterRow/SwordShowcase"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.88, 1, 0.8)
+theme_override_colors/font_color = Color(0.90, 0.96, 0.82, 0.9)
+theme_override_fonts/font = ExtResource("3_pixel_font")
 theme_override_font_sizes/font_size = 9
 text = "Rank S • Legendary Prize"
 horizontal_alignment = 1
 
 [node name="SwordArmoryHint" type="Button" parent="CenterRow/SwordShowcase"]
-custom_minimum_size = Vector2(0, 26)
+custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.82, 0.65, 0.95)
-theme_override_colors/font_hover_color = Color(1, 0.95, 0.85, 1)
-theme_override_font_sizes/font_size = 9
-text = "⚔ [ ВЫБРАТЬ МЕЧ ]"
+theme_override_colors/font_color = Color(0.961, 0.690, 0.255, 1)
+theme_override_colors/font_hover_color = Color(1, 0.92, 0.65, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 10
+text = "⚔ [ CHOOSE SWORD ]"
 flat = true
 
 [node name="BottomButtons" type="HBoxContainer" parent="."]
@@ -449,42 +490,46 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 22.0
-offset_top = -62.0
-offset_right = 650.0
-offset_bottom = -20.0
+offset_top = -80.0
+offset_right = 1040.0
+offset_bottom = -32.0
 grow_vertical = 0
 theme_override_constants/separation = 12
 
 [node name="ShopButton" type="Button" parent="BottomButtons"]
-custom_minimum_size = Vector2(100, 42)
+custom_minimum_size = Vector2(115, 48)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 theme_override_fonts/font = ExtResource("3_pixel_font")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 13
 text = "SHOP"
 
 [node name="SettingsButton" type="Button" parent="BottomButtons"]
-custom_minimum_size = Vector2(110, 42)
+custom_minimum_size = Vector2(142, 48)
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 13
 text = "SETTINGS"
 
 [node name="CodexButton" type="Button" parent="BottomButtons"]
-custom_minimum_size = Vector2(90, 42)
+custom_minimum_size = Vector2(115, 48)
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 13
 text = "CODEX"
 
 [node name="TrophiesButton" type="Button" parent="BottomButtons"]
-custom_minimum_size = Vector2(105, 42)
+custom_minimum_size = Vector2(142, 48)
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 13
 text = "TROPHIES"
 
 [node name="EarnCoinsButton" type="Button" parent="BottomButtons"]
-custom_minimum_size = Vector2(120, 42)
+custom_minimum_size = Vector2(168, 48)
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 13
 text = "EARN COINS"
 
 [node name="ExitButton" type="Button" parent="."]
@@ -494,16 +539,19 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -140.0
-offset_top = -62.0
-offset_right = -24.0
-offset_bottom = -20.0
+offset_left = -156.0
+offset_top = -80.0
+offset_right = -22.0
+offset_bottom = -32.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_type_variation = &"PrimaryButton"
-theme_override_colors/font_color = Color(0.96, 0.93, 0.90, 1)
+theme_override_colors/font_color = Color(0.98, 0.94, 0.90, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.08, 0.06, 1)
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("3_pixel_font")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("Style_ExitNormal")
 theme_override_styles/hover = SubResource("Style_ExitHover")
 theme_override_styles/pressed = SubResource("Style_ExitPressed")
@@ -516,15 +564,16 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -220.0
-offset_top = -26.0
-offset_right = 220.0
-offset_bottom = -8.0
+offset_left = -260.0
+offset_top = -24.0
+offset_right = 260.0
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.66, 0.85, 0.75, 0.85)
+theme_override_colors/font_color = Color(0.86, 0.95, 0.78, 0.90)
+theme_override_fonts/font = ExtResource("3_pixel_font")
 theme_override_font_sizes/font_size = 10
-text = "v1.0 • SHADOW MAZE • MIST EDITION"
+text = "v1.0 • SHADOW MAZE • SPRING EDITION"
 horizontal_alignment = 1
 
 [node name="NoticeLabel" type="Label" parent="."]
@@ -532,11 +581,11 @@ visible = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 165.0
-offset_bottom = 205.0
+offset_top = 218.0
+offset_bottom = 252.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.6, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.92, 0.45, 1)
+theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -548,10 +597,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -210.0
-offset_right = 320.0
-offset_bottom = 210.0
+offset_left = -350.0
+offset_top = -225.0
+offset_right = 350.0
+offset_bottom = 225.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -561,7 +610,8 @@ theme_override_constants/separation = 14
 
 [node name="CharacterTitle" type="Label" parent="CharacterSelectPanel/CharacterPanelContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.961, 0.855, 0.431, 1)
+theme_override_font_sizes/font_size = 18
 text = "SELECT CHARACTER"
 horizontal_alignment = 1
 
@@ -572,47 +622,49 @@ theme_override_constants/separation = 24
 alignment = 1
 
 [node name="CharacterButtons" type="VBoxContainer" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices"]
-custom_minimum_size = Vector2(230, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
 [node name="GirlChoiceButton" type="Button" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterButtons"]
-custom_minimum_size = Vector2(230, 50)
+custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 toggle_mode = true
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 13
 text = "LILY [ACTIVE]"
 
 [node name="GirlDesc" type="Label" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterButtons"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.85, 1, 0.9)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.84, 0.96, 0.78, 0.95)
+theme_override_font_sizes/font_size = 10
 text = "Lily • Pink Hoodie & Lantern"
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="Spacer" type="Control" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterButtons"]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
 [node name="BoyChoiceButton" type="Button" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterButtons"]
-custom_minimum_size = Vector2(230, 50)
+custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 toggle_mode = true
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 13
 text = "LUI"
 
 [node name="BoyDesc" type="Label" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterButtons"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.85, 1, 0.9)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.84, 0.96, 0.78, 0.95)
+theme_override_font_sizes/font_size = 10
 text = "Lui • White Hoodie & Blue Denim"
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="CharacterShowcase" type="VBoxContainer" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices"]
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(290, 0)
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 6
 alignment = 1
 
 [node name="CharacterPreviewContainer" type="SubViewportContainer" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterShowcase"]
@@ -637,12 +689,12 @@ environment = SubResource("CharPreviewEnv")
 
 [node name="CharDirectionalLight" type="DirectionalLight3D" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterShowcase/CharacterPreviewContainer/CharacterViewport"]
 transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 1, 2.5, 2)
-light_color = Color(0.95, 0.98, 1, 1)
+light_color = Color(1, 0.98, 0.90, 1)
 light_energy = 1.35
 
 [node name="CharFillLight" type="OmniLight3D" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterShowcase/CharacterPreviewContainer/CharacterViewport"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 1.2)
-light_color = Color(0.4, 0.85, 1, 1)
+light_color = Color(0.55, 0.95, 0.62, 1)
 light_energy = 1.2
 omni_range = 3.5
 
@@ -659,29 +711,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 
 [node name="ActiveCharName" type="Label" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterShowcase"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.42, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.45, 0.95, 0.62, 1)
+theme_override_font_sizes/font_size = 15
 text = "[ LILY ]"
 horizontal_alignment = 1
 
 [node name="ActiveCharRole" type="Label" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterShowcase"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.92, 1, 0.9)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.90, 0.96, 0.84, 0.95)
+theme_override_font_sizes/font_size = 10
 text = "The Lightbearer • Vintage Lantern"
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="ActiveCharQuote" type="Label" parent="CharacterSelectPanel/CharacterPanelContent/CharacterChoices/CharacterShowcase"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.6, 0.85)
+theme_override_colors/font_color = Color(0.961, 0.855, 0.431, 0.9)
 theme_override_font_sizes/font_size = 9
 text = "«Let the lantern guide us through the darkness...»"
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="CharacterBackButton" type="Button" parent="CharacterSelectPanel/CharacterPanelContent"]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "BACK"
 
 [node name="LevelSelectPanel" type="PanelContainer" parent="."]
@@ -692,10 +746,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -260.0
-offset_top = -190.0
-offset_right = 260.0
-offset_bottom = 190.0
+offset_left = -280.0
+offset_top = -200.0
+offset_right = 280.0
+offset_bottom = 200.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -708,7 +762,8 @@ theme_override_constants/separation = 14
 
 [node name="LevelTitle" type="Label" parent="LevelSelectPanel/PanelMargin/PanelContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.961, 0.855, 0.431, 1)
+theme_override_font_sizes/font_size = 18
 text = "SELECT LEVEL"
 horizontal_alignment = 1
 
@@ -719,9 +774,9 @@ theme_override_constants/v_separation = 12
 columns = 2
 
 [node name="CloseLevelButton" type="Button" parent="LevelSelectPanel/PanelMargin/PanelContent"]
-custom_minimum_size = Vector2(0, 42)
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 13
 text = "BACK"
 
 [node name="SettingsPanel" type="PanelContainer" parent="."]
@@ -732,10 +787,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -250.0
-offset_right = 280.0
-offset_bottom = 250.0
+offset_left = -310.0
+offset_top = -260.0
+offset_right = 310.0
+offset_bottom = 260.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -748,13 +803,14 @@ theme_override_constants/separation = 10
 
 [node name="SettingsTitle" type="Label" parent="SettingsPanel/SettingsMargin/SettingsContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.961, 0.855, 0.431, 1)
+theme_override_font_sizes/font_size = 18
 text = "SETTINGS"
 horizontal_alignment = 1
 
 [node name="MusicTitle" type="Label" parent="SettingsPanel/SettingsMargin/SettingsContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 12
 text = "MUSIC VOLUME"
 
 [node name="MusicRow" type="HBoxContainer" parent="SettingsPanel/SettingsMargin/SettingsContent"]
@@ -768,15 +824,15 @@ step = 0.01
 value = 0.8
 
 [node name="MusicValue" type="Label" parent="SettingsPanel/SettingsMargin/SettingsContent/MusicRow"]
-custom_minimum_size = Vector2(50, 0)
+custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 12
 text = "80%"
 horizontal_alignment = 2
 
 [node name="SfxTitle" type="Label" parent="SettingsPanel/SettingsMargin/SettingsContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 12
 text = "SFX VOLUME"
 
 [node name="SfxRow" type="HBoxContainer" parent="SettingsPanel/SettingsMargin/SettingsContent"]
@@ -790,41 +846,41 @@ step = 0.01
 value = 1.0
 
 [node name="SfxValue" type="Label" parent="SettingsPanel/SettingsMargin/SettingsContent/SfxRow"]
-custom_minimum_size = Vector2(50, 0)
+custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 12
 text = "100%"
 horizontal_alignment = 2
 
 [node name="MuteButton" type="CheckButton" parent="SettingsPanel/SettingsMargin/SettingsContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 12
 text = "MUTE ALL AUDIO"
 
 [node name="LanguageButton" type="Button" parent="SettingsPanel/SettingsMargin/SettingsContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 12
 text = "LANGUAGE: ENGLISH"
 
 [node name="FullscreenButton" type="Button" parent="SettingsPanel/SettingsMargin/SettingsContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 12
 text = "FULLSCREEN: OFF"
 
 [node name="VsyncButton" type="Button" parent="SettingsPanel/SettingsMargin/SettingsContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 12
 text = "V-SYNC: ON"
 
 [node name="ResetProgressButton" type="Button" parent="SettingsPanel/SettingsMargin/SettingsContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 12
 text = "RESET PROGRESS"
 
 [node name="CloseSettingsButton" type="Button" parent="SettingsPanel/SettingsMargin/SettingsContent"]
-custom_minimum_size = Vector2(0, 42)
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 13
 text = "BACK"
 
 [node name="CodexPanel" type="PanelContainer" parent="."]
@@ -835,37 +891,39 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -320.0
+offset_left = -350.0
 offset_top = -220.0
-offset_right = 320.0
+offset_right = 350.0
 offset_bottom = 220.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CodexContent" type="VBoxContainer" parent="CodexPanel"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
 
 [node name="CodexTitle" type="Label" parent="CodexPanel/CodexContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.961, 0.855, 0.431, 1)
+theme_override_font_sizes/font_size = 18
 text = "CODEX"
 horizontal_alignment = 1
 
 [node name="CodexText" type="Label" parent="CodexPanel/CodexContent"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.8, 0.9, 1, 0.9)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.88, 0.96, 0.82, 0.95)
+theme_override_constants/line_spacing = 8
+theme_override_font_sizes/font_size = 12
 text = "• MAZE GUARD: Armed patrolling unit. Drops coins and rations.
 • SHADOW GUARDIAN: End-level boss with shockwave slam.
 • DIAMOND SWORD: The ultimate crystal weapon. Unlocks after clearing the maze."
 autowrap_mode = 2
 
 [node name="BackButton" type="Button" parent="CodexPanel/CodexContent"]
-custom_minimum_size = Vector2(0, 42)
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 13
 text = "BACK"
 
 [node name="TrophiesPanel" type="PanelContainer" parent="."]
@@ -876,10 +934,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -480.0
-offset_top = -250.0
-offset_right = 480.0
-offset_bottom = 250.0
+offset_left = -490.0
+offset_top = -255.0
+offset_right = 490.0
+offset_bottom = 255.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -896,8 +954,9 @@ theme_override_constants/separation = 10
 
 [node name="TrophiesTitle" type="Label" parent="TrophiesPanel/TrophiesMargin/TrophiesContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "ДОРОГА ИССЛЕДОВАТЕЛЯ"
+theme_override_colors/font_color = Color(0.961, 0.855, 0.431, 1)
+theme_override_font_sizes/font_size = 18
+text = "EXPLORER'S ROAD"
 horizontal_alignment = 1
 
 [node name="TrophiesScroll" type="ScrollContainer" parent="TrophiesPanel/TrophiesMargin/TrophiesContent"]
@@ -913,11 +972,11 @@ size_flags_vertical = 3
 theme_override_constants/separation = 10
 
 [node name="BackButton" type="Button" parent="TrophiesPanel/TrophiesMargin/TrophiesContent"]
-custom_minimum_size = Vector2(160, 42)
+custom_minimum_size = Vector2(170, 44)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 18
-text = "ЗАКРЫТЬ"
+theme_override_font_sizes/font_size = 13
+text = "CLOSE"
 
 [node name="ControlsPanel" type="PanelContainer" parent="."]
 visible = false
@@ -927,10 +986,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -230.0
-offset_right = 300.0
-offset_bottom = 230.0
+offset_left = -330.0
+offset_top = -240.0
+offset_right = 330.0
+offset_bottom = 240.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -943,14 +1002,16 @@ theme_override_constants/separation = 12
 
 [node name="ControlsTitle" type="Label" parent="ControlsPanel/ControlsMargin/ControlsContent"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.961, 0.855, 0.431, 1)
+theme_override_font_sizes/font_size = 18
 text = "CONTROLS"
 horizontal_alignment = 1
 
 [node name="ControlsText" type="Label" parent="ControlsPanel/ControlsMargin/ControlsContent"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.90, 0.97, 0.84, 1)
+theme_override_constants/line_spacing = 7
+theme_override_font_sizes/font_size = 12
 text = "WASD - Move
 Shift - Sprint (Run)
 Space - Jump
@@ -962,9 +1023,9 @@ M - Map
 ESC - Menu"
 
 [node name="CloseControlsButton" type="Button" parent="ControlsPanel/ControlsMargin/ControlsContent"]
-custom_minimum_size = Vector2(0, 42)
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 13
 text = "CLOSE"
 
 [node name="SwordShopPanel" type="PanelContainer" parent="."]
@@ -975,10 +1036,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -520.0
-offset_top = -260.0
-offset_right = 520.0
-offset_bottom = 260.0
+offset_left = -530.0
+offset_top = -265.0
+offset_right = 530.0
+offset_bottom = 265.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -999,20 +1060,21 @@ layout_mode = 2
 [node name="ShopTitle" type="Label" parent="SwordShopPanel/ShopMargin/ShopVBox/HeaderBox"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
-text = "АРСЕНАЛ МЕЧЕЙ"
+theme_override_colors/font_color = Color(0.961, 0.855, 0.431, 1)
+theme_override_font_sizes/font_size = 17
+text = "SWORD ARMORY"
 
 [node name="ShopCoinsLabel" type="Label" parent="SwordShopPanel/ShopMargin/ShopVBox/HeaderBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.72, 0.64, 1)
-theme_override_font_sizes/font_size = 19
-text = "🪙 МОНЕТЫ: 100"
+theme_override_colors/font_color = Color(0.961, 0.855, 0.431, 1)
+theme_override_font_sizes/font_size = 14
+text = "🪙 COINS: 100"
 
 [node name="ShopSubtitle" type="Label" parent="SwordShopPanel/ShopMargin/ShopVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.66, 0.78, 0.72, 0.9)
-theme_override_font_sizes/font_size = 18
-text = "Выберите или приобретите легендарные клинки за собранные в лабиринте монеты."
+theme_override_colors/font_color = Color(0.84, 0.96, 0.78, 0.92)
+theme_override_font_sizes/font_size = 11
+text = "Unlock elemental blades with coins or equip your preferred weapon."
 
 [node name="SwordsScroll" type="ScrollContainer" parent="SwordShopPanel/ShopMargin/ShopVBox"]
 custom_minimum_size = Vector2(0, 335)
@@ -1029,11 +1091,11 @@ theme_override_constants/separation = 14
 alignment = 1
 
 [node name="ShopCloseButton" type="Button" parent="SwordShopPanel/ShopMargin/ShopVBox"]
-custom_minimum_size = Vector2(160, 42)
+custom_minimum_size = Vector2(170, 44)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 18
-text = "ЗАКРЫТЬ"
+theme_override_font_sizes/font_size = 13
+text = "CLOSE"
 
 [node name="ClickSound" type="AudioStreamPlayer" parent="."]
 bus = &"SFX"
